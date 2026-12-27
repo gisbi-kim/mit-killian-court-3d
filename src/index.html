@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Killian Court · MIT를 걷다</title>
+<meta name="theme-color" content="#6b98c0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='15' fill='%23852d3e'/%3E%3Cpath fill='white' d='M9 18h7v43H9zm10 0h7v29h-7zm10 0h7v43h-7zm10 0h7v7h-7zm0 10h7v33h-7zm10-10h24v7H49zm0 10h7v33h-7z'/%3E%3C/svg%3E">
+<style>
+:root{--s:clamp(20px,3.1vw,62px);font-family:Inter,"Segoe UI","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#719ec1;user-select:none;-webkit-user-select:none}
+#world{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+#world:active{cursor:grabbing}
+#ui,.veil{position:fixed;inset:0;pointer-events:none;transition:opacity .24s}
+.veil{background:linear-gradient(180deg,#101d322e,transparent 18%,transparent 75%,#0a130d66)}
+header,footer,.brand,.tools,nav,.ctrl{display:flex;align-items:center}
+header,footer{position:absolute;left:var(--s);right:var(--s);justify-content:space-between}
+header{top:calc(clamp(20px,3.5vh,48px) + env(safe-area-inset-top))}
+.brand{gap:19px;text-shadow:0 2px 10px #10203436}
+.brand svg{width:80px;height:42px;fill:currentColor;stroke:none;filter:drop-shadow(1px 2px 6px #18253426)}
+.brand i{height:36px;width:1px;background:#ffffff91}
+h1{margin:0;font-size:clamp(23px,2vw,35px);line-height:1.14;letter-spacing:-.035em;font-weight:600}
+.sub{font-size:10px;font-weight:580;letter-spacing:.21em;margin-top:6px;text-transform:uppercase}
+button{font:inherit;color:inherit;pointer-events:auto;cursor:pointer;background:none;border:0;border-radius:99px;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .2s,transform .2s}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+button:active{transform:scale(.954)}
+svg{display:block;width:21px;height:21px;flex-shrink:0;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.tools{gap:10px}
+.glass{border-radius:40px;border:1px solid #ffffff57;box-shadow:0 4px 18px #10171916;background:#0c233139;backdrop-filter:blur(18px) saturate(1.05);-webkit-backdrop-filter:blur(18px) saturate(1.05)}
+.tools button{height:45px;min-width:45px;font-size:14px;font-weight:600}
+#person{padding:0 15px;gap:9px}
+.switch{width:29px;height:17px;border-radius:15px;background:#0003;padding:3px;display:flex;align-items:center}
+.switch:after{content:"";display:block;background:#fff;border-radius:50%;width:11px;height:11px;transition:transform .2s}
+#person[aria-pressed=true] .switch{background:#fff}
+#person[aria-pressed=true] .switch:after{transform:translateX(12px);background:#274559}
+footer{bottom:calc(clamp(21px,4vh,65px) + env(safe-area-inset-bottom))}
+nav{position:absolute;left:50%;transform:translateX(-50%);padding:5px;gap:3px;pointer-events:auto}
+nav.glass,.ctrl.glass{background:rgba(18,26,24,.53);border-color:#fffa}
+nav button{height:46px;padding:0 19px;font-size:14px;font-weight:600;letter-spacing:-.024em}
+nav button[aria-pressed=true]{color:#19262d;background:#fdfcf9;box-shadow:0 2px 5px #151c1912}
+nav svg{width:19px;height:19px}
+.instructions{display:flex;align-items:center;font-size:13px;line-height:1.68;text-shadow:0 2px 6px #17201b85;font-weight:550;gap:13px;letter-spacing:-.015em}
+.instructions svg{width:41px;height:41px;stroke-width:1.24}
+.ctrl{padding:3px;gap:1px}
+.ctrl button{width:40px;height:40px}
+.ctrl i{width:1px;height:18px;background:#ffffff5c;display:block}
+#spin[aria-pressed=true]{background:#fff;color:#243d48}
+@media(hover:hover){button:hover{background:#fff3}.tools button:hover{background:#243f5273}}
+#intro{position:fixed;z-index:6;inset:0;background:linear-gradient(#5c8bbb,#b8d5e8);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .42s}
+#intro span{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+#intro strong{font-size:34px;font-weight:550;letter-spacing:-.03em;margin:12px 0 28px}
+#intro i{height:2px;background:#ffffff47;width:155px;overflow:hidden}
+#intro i:before{content:"";display:block;background:#fff;height:2px;animation:load 1.3s infinite ease}
+#intro.done,.clean #ui,.clean .veil{opacity:0;pointer-events:none}
+.clean #ui *{pointer-events:none}
+@keyframes load{0%{transform:translateX(-101%)}100%{transform:translateX(100%)}}
+#note{padding:10px 20px;position:absolute;top:18%;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .24s;background:#131d28a8;font-size:14px;white-space:nowrap;max-width:96vw}
+#note.on{opacity:1}
+#source{position:fixed;z-index:3;inset:0;background:#0c1723cb;backdrop-filter:blur(14px);display:grid;place-items:center;pointer-events:auto}
+#source[hidden]{display:none}
+#source img{height:90dvh;max-width:94vw;max-height:90dvh;object-fit:contain;box-shadow:0 4px 36px #0817285c}
+#close{position:absolute;top:22px;right:22px;height:45px;width:45px;background:#122335ac}
+@media(max-width:1040px){.instructions span{display:none}.instructions{margin-right:auto}.ctrl button{width:34px;height:35px}nav button{padding:0 13px}}
+@media(max-width:820px){
+ :root{--s:17px}.brand{gap:11px}.brand svg{width:58px}.brand i{height:29px}.sub{font-size:8px;letter-spacing:.16em;margin-top:4px}.brand h1{font-size:21px}
+ .tools{gap:6px}.tools button{height:39px;min-width:39px}.tools svg{width:18px}
+ #person{padding:0 11px}#person svg{display:none}.tools button{font-size:13px}
+ .instructions{display:none}.ctrl{position:fixed;right:var(--s);bottom:calc(93px + env(safe-area-inset-bottom))}footer{justify-content:center;bottom:calc(16px + env(safe-area-inset-bottom))}
+ nav{position:relative;left:auto;transform:none}nav button{padding:0 15px;height:42px;font-size:13px}
+}
+@media(max-width:560px){
+ header{top:calc(16px + env(safe-area-inset-top))}
+ .brand svg{width:47px}.brand{gap:9px}.brand h1{font-size:18px}.sub{font-size:7px}.tools{gap:5px}#person{gap:6px;padding:0 9px}
+ nav{width:100%;padding:4px;gap:1px;border-radius:28px}nav button{padding:0 5px;flex:1;gap:4px;flex-direction:column;height:55px;border-radius:24px;font-size:11px}nav svg{width:19px;height:19px}
+ .ctrl{flex-direction:column;bottom:calc(99px + env(safe-area-inset-bottom))}.ctrl i{width:16px;height:1px}
+ #person span{display:none}#person svg{display:block}#person .switch{display:none}#person[aria-pressed=true]{background:#ffffffeb;color:#243c50}
+}
+@media(max-width:355px){:root{--s:10px}.brand svg{width:39px}.tools button{height:33px;min-width:33px}}
+@media(max-height:520px){header{top:12px}.brand{transform:scale(.78);transform-origin:top left}.tools{transform:scale(.85);transform-origin:top right}footer{bottom:11px}nav button{height:34px;font-size:12px;padding:0 10px;flex-direction:row}nav{padding:3px}.ctrl{display:none}.instructions{display:none}}
+</style></head>
+<body>
+<canvas id="world" tabindex="0" aria-label="MIT 킬리언 코트. 드래그로 둘러보고 WASD로 걸어 보세요. 화면을 두 번 누르면 잔디 위를 이동합니다."></canvas>
+<div class="veil"></div>
+<div id="ui">
+<header><div class="brand"><svg viewBox="0 0 99 52" aria-label="MIT" role="img"><path d="M0 0h10v52H0zm15 0h10v37H15zm15 0h10v52H30zm15 0h10v10H45zm0 15h10v37H45zM60 0h39v10H60zm0 15h10v37H60z"/></svg><i></i><div><h1>Killian Court</h1><div class="sub">Cambridge, MA</div></div></div>
+<div class="tools">
+<button id="person" class="glass" aria-label="사진 속 인물 표시" aria-pressed="true" title="인물 켜기·끄기 (P)"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2c0-3.3 3-5 7.5-5s7.5 1.7 7.5 5v2"/></svg><span>인물</span><i class="switch"></i></button>
+<button class="glass" id="compare" aria-label="Apple Vision Pro 착용 사진 보기" title="Apple Vision Pro 착용 사진 보기"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.4" r="1.65"/><path d="m3 18 5.4-4.6 2.3 2 4.8-5.3 5.5 6.3"/></svg></button>
+<button id="full" class="glass" aria-label="전체 화면" title="전체 화면 (F)"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div></header>
+<footer>
+<div class="instructions"><svg viewBox="0 0 42 42"><ellipse cx="21" cy="21" rx="10" ry="16"/><path d="M31 15c5 1 9 3 9 6 0 4-9 7-19 7S2 25 2 21c0-3 4-5 9-6m6 10 4 3-4 3"/></svg><span>드래그로 360° 둘러보기<br>WASD 또는 두 번 눌러 이동</span></div>
+<nav class="glass" aria-label="시점 이동">
+<button data-id="0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 19V7h5l2-3h6l2 3h5v12z"/><circle cx="12" cy="13" r="4"/></svg>사진 위치</button>
+<button data-id="1"><svg viewBox="0 0 24 24"><path d="M3 11h18M5 9c2-8 12-8 14 0M3 21h18M5 14v4m5-4v4m4-4v4m5-4v4M12 2v1"/></svg>그레이트 돔</button>
+<button data-id="2"><svg viewBox="0 0 24 24"><path d="M2 14q3 3 6 0 4 3 8 0 3 3 6 0M2 19q3 3 6 0 4 3 8 0 3 3 6 0M4 11L11 4v7M14 3l6 8h-6z"/></svg>찰스강</button>
+<button data-id="3" title="드래그로 캠퍼스 주위를 회전합니다"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>항공 뷰</button>
+</nav>
+<div class="ctrl glass"><button id="spin" aria-label="자동 회전" title="자동 회전 (Space)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M14.3 3a9.3 9.3 0 1 1-8.5 2.1M2 4h5v5"/><path d="m10 8.7 5 3.3-5 3.3z" fill="currentColor" stroke="none"/></svg></button><i></i><button id="less" aria-label="축소" title="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><i></i><button id="more" aria-label="확대" title="확대"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><i></i><button id="reset" aria-label="처음으로" title="처음으로 (R)"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.1 7M3 4v7h7"/></svg></button></div>
+</footer><div id="note" class="glass" role="status"></div></div>
+<div id="source" hidden role="dialog" aria-label="MIT 킬리언 코트 · Apple Vision Pro 착용 사진"><img alt="MIT 킬리언 코트에서 Apple Vision Pro를 착용한 모습으로 편집한 사진"><button id="close" class="glass" aria-label="사진 닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<div id="intro"><span>Cambridge, Massachusetts</span><strong>Killian Court</strong><i></i></div>
+<script>/*BUNDLE*/</script></body></html>

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+docs/index.html -diff
+reference/first-request/prompt.txt -text -diff

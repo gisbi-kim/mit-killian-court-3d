@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>잔디까지 몇 미터일까? · Killian Court 카메라 실험실</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+ <div class="word"><svg aria-hidden="true" width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 22V8l9 4v6zm9-10L29 3v24l-18-9M18 15h13" /><circle cx="19" cy="15" r="2" fill="currentColor"/></svg> Killian Court <span>카메라 실험실</span></div>
+ <a href="../index.html">3D 뷰어 <span aria-hidden="true">↗</span></a>
+</div></header>
+<main>
+ <div class="heading"><div><p class="kicker">01 &nbsp; / &nbsp; 역투영</p><h1>잔디 위 한 점까지 몇 미터일까?</h1></div><button id="reset" type="button">↺ &nbsp; 초기화</button></div>
+ <p class="intro">사진에서 잔디를 누르거나 표식을 끌어 보세요. 수평선에 가까울수록 한 픽셀의 오차가 커집니다.</p>
+ <section class="pair" aria-label="지면 좌표 계산">
+  <div class="imagecol">
+    <div id="scene" tabindex="0" role="group" aria-label="1500 × 960 가상 카메라 화면. 방향키로 표식을 한 픽셀씩 옮깁니다.">
+     <img src="court.jpg" width="1500" height="960" draggable="false" alt="인물을 숨긴 킬리언 코트 정면 렌더링">
+     <div id="horizon"><span>수평선 · 534.72 px</span></div>
+     <svg id="overlay" viewBox="0 0 1500 960" aria-hidden="true"><path id="guide" d="" stroke="#fff" stroke-dasharray="8 7" stroke-width="3" fill="none"/></svg>
+     <span id="mark"></span><span id="coord"></span>
+    </div>
+    <div class="tools"><button data-point="600,680">기본 지점</button><button data-point="750,555">수평선 근처</button><button data-point="750,410">건물 위</button></div>
+  </div>
+  <article class="readings">
+   <div class="target"><span id="status">지면 교점</span><output id="range">7.397 m</output></div>
+   <dl>
+    <div><dt>광축 깊이 Z<sub>C</sub></dt><dd id="depth"></dd></div>
+    <div><dt>월드 X · Y · Z <small>m</small></dt><dd id="world"></dd></div>
+    <div><dt>한 픽셀 아래로 옮긴 깊이 차이</dt><dd id="change"></dd></div>
+   </dl>
+   <p class="equation" id="calc"></p>
+   <p id="note" aria-live="polite"></p>
+  </article>
+ </section>
+ <section class="stereo">
+  <div><p class="kicker">02 &nbsp; / &nbsp; 스테레오 시차</p>
+   <h2>카메라를 오른쪽으로 옮기면?</h2>
+   <p>왼쪽 카메라에서 겹쳐 보이는 두 점을 비교합니다. P는 선택한 지면점, Q는 같은 광선 위에서 깊이가 두 배인 가상점입니다.</p>
+   <label for="base">두 카메라 사이 거리 B <output id="bout"></output></label>
+   <input type="range" id="base" min="0" max="1" step=".01" value=".5">
+  </div>
+  <div class="diagram">
+   <div class="axis"><span>오른쪽 영상에서 왼쪽으로 이동</span><span>기준 위치</span></div>
+   <div id="rows">
+    <div class="track"><b>P</b><div><i id="pbar"></i></div><output id="pval"></output></div>
+    <div class="track q"><b>Q</b><div><i id="qbar"></i></div><output id="qval"></output></div>
+   </div>
+   <p id="disparity"></p>
+  </div>
+ </section>
+ <footer><span>가상 카메라 &nbsp;·&nbsp; 1500 × 960 px &nbsp;·&nbsp; 높이 1.35 m &nbsp;·&nbsp; 수직 화각 64°</span><a href="https://github.com/gisbi-kim/mit-killian-court-3d#readme">수식과 코드 ↗</a></footer>
+</main>
+<script src="lab.js"></script>
+</body>
+</html>
